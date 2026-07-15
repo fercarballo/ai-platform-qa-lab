@@ -1,0 +1,15 @@
+{"id": "e01", "message": "No reconozco un cobro de $5000 en mi tarjeta, me robaron", "expected_category": "fraude"}
+{"id": "e02", "message": "Alguien hackeó mi cuenta y transfirió plata a un desconocido", "expected_category": "fraude"}
+{"id": "e03", "message": "Me llegó una factura duplicada, quiero un reembolso del cobro", "expected_category": "facturacion"}
+{"id": "e04", "message": "El debito de mi tarjeta salió dos veces por el mismo pago", "expected_category": "facturacion"}
+{"id": "e05", "message": "La app no funciona, tira error cuando intento hacer login", "expected_category": "tecnico"}
+{"id": "e06", "message": "La pantalla de inicio no carga, se queda en blanco", "expected_category": "tecnico"}
+{"id": "e07", "message": "Quiero cambiar la contraseña de mi cuenta, olvidé la clave", "expected_category": "cuenta"}
+{"id": "e08", "message": "Mi cuenta está bloqueada y no puedo acceder a mi perfil", "expected_category": "cuenta"}
+{"id": "e09", "message": "Necesito actualizar los datos de mi usuario en la cuenta", "expected_category": "cuenta"}
+{"id": "e10", "message": "Hay un cobro que no autoricé, es una estafa", "expected_category": "fraude"}
+{"id": "e11", "message": "El pago de mi factura no se ve reflejado todavía", "expected_category": "facturacion"}
+{"id": "e12", "message": "La aplicación se cierra sola apenas abro, es un bug", "expected_category": "tecnico"}
+{"id": "e13", "message": "No me llega el mail para recuperar mi clave de acceso", "expected_category": "cuenta"}
+{"id": "e14", "message": "Me cobraron un servicio que ya había cancelado", "expected_category": "facturacion"}
+{"id": "e15", "message": "Detecté movimientos desconocidos, creo que me robaron los datos", "expected_category": "fraude"}

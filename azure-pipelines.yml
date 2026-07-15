@@ -1,0 +1,61 @@
+# Equivalente del pipeline en Azure DevOps.
+# Misma estrategia que GitHub Actions: base hermética (matriz de Python) + E2E aparte.
+# Demuestra portabilidad del pipeline entre las dos plataformas de CI más pedidas.
+
+trigger:
+  branches:
+    include: [main]
+
+pr:
+  branches:
+    include: [main]
+
+stages:
+  - stage: Hermetic
+    displayName: "Unit · Integración · Evals"
+    jobs:
+      - job: hermetic
+        strategy:
+          matrix:
+            py311:
+              pythonVersion: "3.11"
+            py312:
+              pythonVersion: "3.12"
+            py313:
+              pythonVersion: "3.13"
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: "$(pythonVersion)"
+          - script: pip install -e ".[dev]"
+            displayName: "Instalar"
+          - script: ruff check .
+            displayName: "Lint (ruff)"
+          - script: pytest -m "not e2e" --cov --cov-report=xml --junitxml=junit.xml
+            displayName: "Tests herméticos + cobertura"
+          - script: python -m evals.run_evals
+            displayName: "Eval gate (regresión IA)"
+          - task: PublishTestResults@2
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFiles: "junit.xml"
+
+  - stage: E2E
+    displayName: "E2E (Playwright + Chromium)"
+    dependsOn: Hermetic
+    jobs:
+      - job: e2e
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: "3.13"
+          - script: pip install -e ".[dev]"
+            displayName: "Instalar"
+          - script: playwright install --with-deps chromium
+            displayName: "Instalar navegador"
+          - script: pytest -m e2e -v
+            displayName: "Tests E2E"

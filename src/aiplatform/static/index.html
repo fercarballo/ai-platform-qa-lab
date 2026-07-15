@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nexo Finanzas · Triage de soporte</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 3rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.3rem; }
+    textarea { width: 100%; min-height: 100px; padding: .6rem; font: inherit; box-sizing: border-box; }
+    button { margin-top: .8rem; padding: .6rem 1.2rem; font: inherit; cursor: pointer; }
+    #result { margin-top: 1.5rem; padding: 1rem; border: 1px solid currentColor; border-radius: 8px; display: none; }
+    #result.visible { display: block; }
+    .row { display: flex; gap: .5rem; margin: .25rem 0; }
+    .label { opacity: .6; min-width: 110px; }
+    [data-testid="category"] { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Nexo Finanzas · Triage de soporte</h1>
+  <p>Pegá el mensaje de un cliente y el sistema lo clasifica.</p>
+
+  <label for="message">Mensaje del cliente</label>
+  <textarea id="message" data-testid="message" placeholder="Ej: No reconozco un cobro en mi tarjeta..."></textarea>
+  <button id="submit" data-testid="submit">Clasificar</button>
+
+  <div id="result" data-testid="result">
+    <div class="row"><span class="label">Categoría</span><span data-testid="category"></span></div>
+    <div class="row"><span class="label">Prioridad</span><span data-testid="priority"></span></div>
+    <div class="row"><span class="label">Resumen</span><span data-testid="summary"></span></div>
+    <div class="row"><span class="label">Confianza</span><span data-testid="confidence"></span></div>
+  </div>
+
+  <script>
+    const $ = (sel) => document.querySelector(sel);
+    $("#submit").addEventListener("click", async () => {
+      const message = $("#message").value.trim();
+      if (!message) return;
+      const res = await fetch("/api/triage", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message }),
+      });
+      if (!res.ok) { alert("Error " + res.status); return; }
+      const data = await res.json();
+      $('[data-testid="category"]').textContent = data.category;
+      $('[data-testid="priority"]').textContent = data.priority;
+      $('[data-testid="summary"]').textContent = data.summary;
+      $('[data-testid="confidence"]').textContent = data.confidence;
+      $("#result").classList.add("visible");
+    });
+  </script>
+</body>
+</html>
